@@ -1,15 +1,23 @@
+/* terms.css — long-form legal copy (terms, privacy, about). */
+
+#main {
+  max-width: 900px;
+  margin: 1.5rem auto;
+}
+
 h1 {
-    font-weight: 700;
+  font-weight: 800;
 }
 
 h5 {
-    color : rgb(230,230,230);
-    font-weight: 400;
+  color: var(--vx-text);
+  font-weight: 600;
+  margin-top: 1.5rem;
 }
 
-
 p {
-    margin-left: 10px;
-    color: rgb(230, 230, 230);
-    font-size: large;
+  margin-left: 10px;
+  color: var(--vx-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
 }

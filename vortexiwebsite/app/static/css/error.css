@@ -1,0 +1,89 @@
+/* error.css — shared 4xx/5xx page styling. */
+
+/* Error pages stand alone: hide the app shell. */
+.navbar,
+.sidebar,
+#footer,
+#websitewidemessage,
+.subnav-bar {
+  display: none !important;
+}
+
+body {
+  padding-top: 0 !important;
+}
+
+.main-content {
+  margin-left: 0 !important;
+  padding: 0 !important;
+}
+
+.vx-error-wrap {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--vx-bg);
+  background-image:
+    radial-gradient(circle at 20% 25%, var(--vx-accent-soft) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, var(--vx-accent-2-soft) 0%, transparent 45%);
+}
+
+.vx-error-card {
+  background: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+  box-shadow: var(--vx-shadow-lg);
+  padding: 2.5rem;
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+}
+
+.vx-error-code {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: var(--vx-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vx-error-title {
+  font-size: 1.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.vx-error-body p {
+  color: var(--vx-text-muted);
+  margin-bottom: 0;
+}
+
+.vx-error-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.vx-error-trace {
+  resize: none;
+  min-height: 240px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.8rem;
+}
+
+.vx-error-meta {
+  color: var(--vx-text-dim);
+  font-size: 0.75rem;
+  margin-top: 1rem;
+}
+
+.vx-error-meta code {
+  color: var(--vx-text-muted);
+}

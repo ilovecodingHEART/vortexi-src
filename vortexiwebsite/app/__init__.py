@@ -310,6 +310,62 @@ def create_app(config_class=Config):
     def injecthcaptcha_sitekey():
         return dict(turnstilekey=Config.CloudflareTurnstileSiteKey)
 
+    def _build_theme_override_css():
+        """Turn Config.THEME_OVERRIDES into an inline :root block.
+
+        Lets a rehoster recolour the site from config.py without editing
+        static/css/theme.css. Values are sanitised because they land inside
+        a <style> tag.
+        """
+        overrides = getattr(config_class, "THEME_OVERRIDES", None) or {}
+        if not overrides:
+            return ""
+        safe = []
+        for name, value in overrides.items():
+            name = str(name).strip()
+            value = str(value).strip()
+            # Only accept --custom-property names and values free of any
+            # character that could break out of the declaration.
+            if not re.fullmatch(r"--[A-Za-z0-9_-]+", name):
+                logging.warning(f"Ignoring invalid THEME_OVERRIDES key: {name!r}")
+                continue
+            if re.search(r"[<>;{}\\]", value):
+                logging.warning(f"Ignoring unsafe THEME_OVERRIDES value for {name}: {value!r}")
+                continue
+            safe.append(f"{name}:{value}")
+        if not safe:
+            return ""
+        return ":root{" + ";".join(safe) + "}"
+
+    THEME_OVERRIDE_CSS = _build_theme_override_css()
+
+    @app.context_processor
+    def inject_branding():
+        """Site identity + theme, available in every template.
+
+        Everything here is driven by config.py so the UI can be rebranded
+        without touching any HTML.
+        """
+        site_name = getattr(config_class, "SITE_NAME", "Vortexi")
+        footer_note = getattr(
+            config_class, "SITE_FOOTER_NOTE", ""
+        ).replace("{site}", site_name).replace("{year}", str(datetime.utcnow().year))
+        return {
+            "SITE_NAME": site_name,
+            "SITE_TAGLINE": getattr(config_class, "SITE_TAGLINE", ""),
+            "SITE_DESCRIPTION": getattr(config_class, "SITE_DESCRIPTION", ""),
+            "SITE_URL": getattr(config_class, "BaseURL", ""),
+            "BASE_DOMAIN": getattr(config_class, "BaseDomain", ""),
+            "SETUP_CDN_URL": getattr(config_class, "SETUP_CDN_URL", ""),
+            "SITE_LOGO_URL": getattr(config_class, "SITE_LOGO_URL", ""),
+            "SITE_FAVICON_URL": getattr(config_class, "SITE_FAVICON_URL", "/static/img/vortex.ico"),
+            "SITE_AUTH_IMAGE_URL": getattr(config_class, "SITE_AUTH_IMAGE_URL", "/static/img/LoginImage2.png"),
+            "SITE_FOOTER_NOTE": footer_note,
+            "SITE_YEAR": datetime.utcnow().year,
+            "DISCORD_INVITE_URL": getattr(config_class, "DISCORD_INVITE_URL", ""),
+            "THEME_OVERRIDE_CSS": THEME_OVERRIDE_CSS,
+        }
+
     @app.route('/')
     def main():
         if "user" in session:

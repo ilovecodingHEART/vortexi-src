@@ -18,6 +18,50 @@ class Config:
     BaseDomain : str = "vortexi.cc"
     BaseURL : str = f"https://www.{BaseDomain}"
 
+    # ==================================================================
+    # BRANDING / THEME
+    # Everything a rehoster needs to make the site their own lives here.
+    # These are injected into every template by app/__init__.py, so you
+    # should not have to touch any HTML to rebrand.
+    # ==================================================================
+
+    # Shown in the navbar wordmark, <title>, auth pages and the footer.
+    SITE_NAME : str = "Vortexi"
+    # One-liner under the logo on login/signup.
+    SITE_TAGLINE : str = "relive childhood memories with freedom"
+    # Used for link previews (og:description).
+    SITE_DESCRIPTION : str = "relive childhood memories with freedom"
+
+    # Community invite. Set to "" to hide every Discord link in the UI.
+    DISCORD_INVITE_URL : str = ""
+
+    # Where the bootstrapper / studio downloads are served from.
+    # Must end with a trailing slash.
+    SETUP_CDN_URL : str = f"https://setup.{BaseDomain}/"
+
+    # Optional wordmark image. If set (e.g. "/static/img/VortexiLogo.png")
+    # it replaces the text wordmark in the navbar.
+    SITE_LOGO_URL : str = ""
+    SITE_FAVICON_URL : str = "/static/img/vortex.ico"
+    # Artwork beside the login/signup form.
+    SITE_AUTH_IMAGE_URL : str = "/static/img/LoginImage2.png"
+
+    # Footer copyright line. {year} and {site} are substituted.
+    SITE_FOOTER_NOTE : str = "{site} is not affiliated with Roblox Corporation."
+
+    # ---- Colour overrides ----
+    # Any CSS custom property defined in static/css/theme.css can be
+    # overridden here without editing the stylesheet. Emitted as a :root
+    # block after theme.css loads, so these always win.
+    #
+    #   THEME_OVERRIDES = {
+    #       "--vx-accent": "#ff6b35",
+    #       "--vx-accent-2": "#ffb020",
+    #       "--vx-bg": "#0a0a0a",
+    #   }
+    THEME_OVERRIDES : dict[str, str] = {}
+
+
     CloudflareTurnstileSiteKey : str = "0x4AAAAAABQup2-ddXh4IHmv"
     CloudflareTurnstileSecretKey : str = "0x4AAAAAABQup8x54tvuzF_gqlubefQV7y4"
 

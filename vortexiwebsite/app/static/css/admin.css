@@ -1,48 +1,55 @@
+/* admin.css — admin panel dashboard + gameserver cards. */
+
 #main {
-    display: flex;
-    min-height: 100vh;
-    margin-top: 120px;
+  display: flex;
+  min-height: 100vh;
+  margin-top: 1.5rem;
 }
 
 .container a {
-    color: #fff;
-    text-decoration: none;
+  color: var(--vx-text);
+  text-decoration: none;
 }
 
+/* Tile on the admin landing grid */
 .admin-box {
-    transition: 0.2s;
-    background-color: rgb(27, 27, 27);
-    /* drop shadow*/
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-}
-.admin-box p {
-    color: rgb(200,200,200);
+  background-color: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  transition: var(--vx-transition);
 }
 
 .admin-box:hover {
-    transform: scale(1.05);
+  border-color: var(--vx-accent);
+  transform: translateY(-3px);
+  box-shadow: var(--vx-shadow);
 }
 
+.admin-box p {
+  color: var(--vx-text-muted);
+}
+
+/* Gameserver status cards — border colour encodes state. */
 .gameserver-box {
-    transition: 0.2s;
-    border: 1px solid rgb(60,60,60) !important;
-}
-.greenborder {
-    border-color: rgb(0, 199, 0) !important;
-}
-.redborder {
-    border-color: rgb(199, 0, 0) !important;
-}
-.yellowborder {
-    border-color: rgb(199, 199, 0) !important;
+  background-color: var(--vx-surface);
+  border: 1px solid var(--vx-border) !important;
+  border-radius: var(--vx-radius);
+  transition: var(--vx-transition);
 }
 
 .gameserver-box:hover {
-    transform: scale(1.015);
+  transform: translateY(-2px);
+  box-shadow: var(--vx-shadow-sm);
 }
 
-.messagealerts {
-    background: rgba(255, 0, 0, 0.2);
-    color: rgb(226, 226, 226);
-    word-wrap: break-word;
+.greenborder {
+  border-color: var(--vx-success) !important;
+}
+
+.redborder {
+  border-color: var(--vx-danger) !important;
+}
+
+.yellowborder {
+  border-color: var(--vx-warning) !important;
 }

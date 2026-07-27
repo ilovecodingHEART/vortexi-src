@@ -1,135 +1,142 @@
-.text-secondary {
-    color: rgb(199, 199, 199) !important;
-}
+/* gameview.css — game detail page: vote bars, favourites, tabs. */
+
 .nav-link {
-    color: rgb(199, 199, 199) !important;
-}
-.nav-link.active {
-    color: rgb(255, 255, 255) !important;
-}
-.details-container h2 {
-    font-size: 29px;
-    font-weight: 500;
-}
-.details-container p {
-    font-size: 12px;
-}
-.redBg {
-    background: #CE645B;
-    width: 100%;
-    height: 5px;
+  color: var(--vx-text-muted) !important;
 }
 
-.greenBg {
-    background: #52A846;
-    height: 5px;
+.nav-link.active {
+  color: var(--vx-text) !important;
+}
+
+.details-container h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.details-container p {
+  font-size: 0.75rem;
 }
 
 .borderLeft {
-    border-left: 1px solid #c3c3c3;
+  border-left: 1px solid var(--vx-border);
 }
 
 .thumbsText {
-    font-size: 12px;
+  font-size: 0.75rem;
+}
+
+/* --- Vote bar --------------------------------------------------------- */
+.redBg {
+  background: var(--vx-vote-down);
+  width: 100%;
+  height: 5px;
+}
+
+.greenBg {
+  background: var(--vx-vote-up);
+  height: 5px;
 }
 
 .usersVote {
-    padding: 0 28px;
-    height: 30px;
-    position: relative;
-    max-width: 300px;
-    width: 70%;
-    display: block;
-    float: right;
-    margin-top: .5rem;
-    margin-right: auto;
-    margin-left: auto;
+  padding: 0 28px;
+  height: 30px;
+  position: relative;
+  max-width: 300px;
+  width: 70%;
+  display: block;
+  float: right;
+  margin: 0.5rem auto 0;
 }
 
 .upvote {
-    left: 0;
-    position: absolute;
-    top: -3px;
-    right: 0;
+  left: 0;
+  position: absolute;
+  top: -3px;
+  right: 0;
 }
 
 .downvote {
-    right: 0;
-    position: absolute;
-    top: -3px;
+  right: 0;
+  position: absolute;
+  top: -3px;
 }
 
 .votedetails {
-    display: block;
-    width: 100%;
+  display: block;
+  width: 100%;
 }
 
 .votecontainer {
-    width: 100%;
-    height: 6px;
-    margin: 6px 0 0 0;
-    position: relative;
-    display: block;
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 0;
+  position: relative;
+  display: block;
 }
 
 .votenumbers {
-    display: block;
+  display: block;
 }
 
 .votebackground {
-    background-color: #E27676;
-    width: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    border-radius: 2px;
+  background-color: var(--vx-vote-down);
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--vx-radius-pill);
 }
 
 .votepercentage {
-    background-color: #02b757;
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    border-radius: 2px;
+  background-color: var(--vx-vote-up);
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--vx-radius-pill);
 }
 
 .segment {
-    background-color: rgba(20, 20, 20, 0.3);
-    height: 6px;
-    width: 2px;
-    position: absolute;
-    top: 0;
+  background-color: var(--vx-bg);
+  height: 6px;
+  width: 2px;
+  position: absolute;
+  top: 0;
 }
 
 .countleft {
-    float: left;
-    color: rgb(200, 200, 200);
+  float: left;
+  color: var(--vx-text-muted);
 }
 
 .countright {
-    float: right;
-    color: rgb(200, 200, 200);
-    text-align: right;
+  float: right;
+  color: var(--vx-text-muted);
+  text-align: right;
 }
-.cursor-pointer {
-    cursor: pointer;
-}
+
 .vote-up-text {
-    color: #02b757;
+  color: var(--vx-vote-up);
 }
+
 .vote-down-text {
-    color: #E27676;
+  color: var(--vx-vote-down);
 }
+
 .text-favorite {
-    color: #F6B702;
-    font-size: 16px;
-    font-weight: 400;
+  color: var(--vx-favorite);
+  font-size: 1rem;
+  font-weight: 400;
 }
+
 .favorite-button-container {
-    float: left;
-    margin-left: 10px;
-    width: 15%;
-    cursor: pointer;
+  float: left;
+  margin-left: 10px;
+  width: 15%;
+  cursor: pointer;
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }

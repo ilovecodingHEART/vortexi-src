@@ -67,6 +67,79 @@ You can view the currently set values in config.py, most of the values would be 
 43. **CRYPTOMUS_API_KEY** - Your Cryptoumus API Key
 44. **IPAPI_AUTH_KEY** - API Key for [IPAPI](https://ipapi.co/) used for VPN and proxy detection on signup
 
+## Theming & Branding
+
+The frontend is token-driven, so you can make the site look like yours without
+editing any HTML. **Please do this** — the whole point is that rehosts shouldn't
+be identical.
+
+### 1. Branding strings (`config.py`)
+
+| Key | What it does |
+| --- | --- |
+| `SITE_NAME` | Navbar wordmark, page titles, auth pages, footer |
+| `SITE_TAGLINE` | Line under the logo on login/signup |
+| `SITE_DESCRIPTION` | `og:description` for link previews |
+| `DISCORD_INVITE_URL` | Your invite. **Leave `""` and every Discord link disappears** |
+| `SITE_LOGO_URL` | Image wordmark. If empty, the text `SITE_NAME` is used |
+| `SITE_FAVICON_URL` | Favicon path |
+| `SITE_AUTH_IMAGE_URL` | Artwork beside the login/signup form |
+| `SITE_FOOTER_NOTE` | Footer line. `{site}` and `{year}` are substituted |
+| `SETUP_CDN_URL` | Where the bootstrapper/studio downloads live |
+
+These are injected into every template, so nothing is hardcoded to `vortexi.cc`
+any more.
+
+### 2. Colours — the quick way
+
+Every colour, radius, shadow and animation speed is a CSS custom property in
+`app/static/css/theme.css`. To recolour the site, override tokens from
+`config.py` — no stylesheet edits, no cache-busting:
+
+```python
+THEME_OVERRIDES = {
+    "--vx-accent":   "#ff6b35",   # primary brand colour
+    "--vx-accent-2": "#ffb020",   # gradient partner
+    "--vx-bg":       "#0a0a0a",   # page background
+}
+```
+
+These are emitted as a `:root` block *after* `theme.css`, so they always win.
+Keys must match `--[A-Za-z0-9_-]+` and values containing `<>;{}\` are rejected,
+so a bad value can't break out of the `<style>` tag.
+
+### 3. Colours — the thorough way
+
+Edit `app/static/css/theme.css` directly. The tokens are grouped and commented:
+
+- **Surfaces** — `--vx-bg`, `--vx-surface`, `--vx-surface-2/3`, `--vx-surface-hover`
+- **Lines** — `--vx-border`, `--vx-border-strong`
+- **Type** — `--vx-text`, `--vx-text-muted`, `--vx-text-dim`, `--vx-text-on-accent`
+- **Brand** — `--vx-accent*`, `--vx-accent-2*`, `--vx-gradient`, `--vx-link*`
+- **Status** — `--vx-success`, `--vx-danger`, `--vx-warning`, `--vx-info` (+ `-soft` tints)
+- **Shape/depth/motion** — `--vx-radius*`, `--vx-shadow*`, `--vx-speed`, `--vx-ease`
+
+`theme.css` also remaps Bootstrap 5.3's own `--bs-*` variables onto these
+tokens, so stock Bootstrap markup (`.btn-primary`, `.card`, `.table`, `.alert`)
+picks up your theme automatically.
+
+> Bump `BUILD_HASH` in `app/build_version.py` after changing CSS — it's the
+> cache-buster on every stylesheet URL.
+
+### Stylesheet layout
+
+| File | Scope |
+| --- | --- |
+| `theme.css` | **All tokens** + Bootstrap bridge + shared components. Start here |
+| `global.css` | Base typography, sprite icon geometry |
+| `header.css` | Navbar, sidebar, subnav, site-wide banner |
+| `auth.css` | Shared login/signup/reset/2FA chrome |
+| `error.css` | Shared 4xx/5xx pages |
+| `home.css`, `profile.css`, `catalog.css`, … | Per-page structure only |
+
+Page templates extend `app/pages/__layout__.html`; the error pages extend
+`app/pages/__error__.html`.
+
 ## KeyPair Generation
 The Vortexi Backend requires some keys for it to sign and communicate with gameservers, run the script below to generate those keys.
 ```

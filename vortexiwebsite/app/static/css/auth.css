@@ -1,0 +1,204 @@
+/* ==========================================================================
+   auth.css — shared chrome for login / signup / password reset / 2FA.
+
+   Previously this block was copy-pasted into each of those templates. It now
+   lives here once; the pages just link it and drop in a `.auth-box`.
+   ========================================================================== */
+
+/* Auth pages are standalone: hide the app shell. */
+body {
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.navbar,
+.sidebar,
+#websitewidemessage,
+.subnav-bar,
+#footer {
+  display: none !important;
+}
+
+.main-content {
+  margin-left: 0 !important;
+  padding: 0 !important;
+}
+
+/* Backdrop: soft accent glows over the base background. */
+.auth-container {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+  background-color: var(--vx-bg);
+  background-image:
+    radial-gradient(circle at 15% 20%, var(--vx-accent-soft) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--vx-accent-2-soft) 0%, transparent 45%);
+}
+
+.auth-box {
+  background: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
+  box-shadow: var(--vx-shadow-lg);
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-box h1 {
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.auth-box .auth-tagline {
+  color: var(--vx-text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.auth-box label {
+  display: block;
+  color: var(--vx-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3rem;
+}
+
+.auth-box input[type="text"],
+.auth-box input[type="password"],
+.auth-box input[type="email"],
+.auth-box input[type="number"] {
+  background: var(--vx-surface-2);
+  border: 1px solid var(--vx-border);
+  color: var(--vx-text);
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--vx-radius-sm);
+  margin-bottom: 0.85rem;
+  width: 100%;
+  display: block;
+  transition: var(--vx-transition);
+}
+
+.auth-box input::placeholder {
+  color: var(--vx-text-dim);
+}
+
+.auth-box input:focus {
+  outline: none;
+  border-color: var(--vx-accent);
+  box-shadow: var(--vx-glow);
+}
+
+.auth-box button[type="submit"] {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--vx-radius-sm);
+  background: var(--vx-gradient);
+  border: none;
+  color: var(--vx-text-on-accent);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+  cursor: pointer;
+  transition: var(--vx-transition);
+}
+
+.auth-box button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--vx-accent-soft);
+}
+
+.auth-box button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-box .links {
+  text-align: center;
+  margin-top: 1.25rem;
+  color: var(--vx-text-muted);
+  font-size: 0.9rem;
+}
+
+.auth-box .links a {
+  color: var(--vx-accent);
+  text-decoration: none;
+  transition: var(--vx-transition);
+}
+
+.auth-box .links a:hover {
+  color: var(--vx-accent-hover);
+  text-decoration: underline;
+}
+
+.auth-box .alert {
+  border-radius: var(--vx-radius-sm);
+  padding: 0.65rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Terms checkbox row on signup. */
+#checkboxTerms {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+#checkboxTerms input {
+  margin: 4px 10px 0 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--vx-accent);
+  flex-shrink: 0;
+}
+
+#checkboxTerms p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--vx-text-muted);
+}
+
+#checkboxTerms a {
+  color: var(--vx-accent);
+}
+
+.cf-turnstile {
+  margin: 0 auto 1rem;
+  display: table;
+}
+
+/* Side artwork — desktop only. */
+.auth-image {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .auth-container {
+    padding: 0 2rem;
+  }
+
+  .auth-image {
+    display: block;
+    max-width: 45%;
+    border-radius: var(--vx-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--vx-shadow-lg);
+    border: 1px solid var(--vx-border);
+  }
+
+  .auth-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}

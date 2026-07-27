@@ -41,7 +41,7 @@
                 <label for="audio-ids">Audio IDs, separate each audio with a new line</label>
             </div>
             <div class="d-flex justify-content-end align-items-top mt-2">
-                <p class="m-0 text-secondary me-1" style="font-size:11px;">Note: As a processing fee, each Audio will cost R$5 even if audio migration fails, this is to prevent spam and abuse of our systems. It can take a few minutes for audios to be processed so please be patient, you will not be charged for any audios that already exist on Vortexi.</p>
+                <p class="m-0 text-secondary me-1" style="font-size:11px;">Note: As a processing fee, each Audio will cost R$5 even if audio migration fails, this is to prevent spam and abuse of our systems. It can take a few minutes for audios to be processed so please be patient, you will not be charged for any audios that already exist on {{ SITE_NAME }}.</p>
                 <div class="cf-turnstile" data-theme="dark" data-sitekey="{{turnstilekey}}"></div>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                 <div class="ms-3">

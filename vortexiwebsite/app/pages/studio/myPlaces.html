@@ -2,7 +2,7 @@
 <html lang="en" data-bs-theme="dark">
     <head>
         <meta charset="UTF-8">
-        <title>Vortexi</title>
+        <title>{{ SITE_NAME }}</title>
         <link href="/static/css/bootstrapv3.min.css" rel="stylesheet"/>
         <script src="/static/js/bootstrapv3.min.js"></script>
         <style>
@@ -64,7 +64,7 @@
         <div class="row">
             <div class="col-xs-12">
             <div class="login-container center-block">
-                <h1>Vortexi</h1>
+                <h1>{{ SITE_NAME }}</h1>
                 <p>relive those childhood memories</p>
                 {% with messages = get_flashed_messages() %}
                 {% if messages %}
@@ -88,7 +88,7 @@
         </div>
         </div>
         {%else%}
-            <h1>Welcome to Vortexi Studio :D, not much to do here yet.<br>Go to File > New to start.</h1>
+            <h1>Welcome to {{ SITE_NAME }} Studio :D, not much to do here yet.<br>Go to File > New to start.</h1>
         {%endif%}
     </body>
 </html>

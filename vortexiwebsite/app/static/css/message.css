@@ -1,11 +1,7 @@
-#main {
-    display: flex;
-    min-height: 100vh;
-    margin-top: 120px;
-}
+/* message.css */
 
-.messagealerts {
-    background: rgba(255, 0, 0, 0.2);
-    color: rgb(226, 226, 226);
-    word-wrap: break-word;
+#main {
+  display: flex;
+  min-height: 100vh;
+  margin-top: 1.5rem;
 }

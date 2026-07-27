@@ -289,9 +289,9 @@
                 var clientyear = {{UniverseObj.place_year.value}};
 
                 if ( clientyear == 2014 ) {
-                    var joinScriptUrl = `http://www.vortexi.cc/game/2014Join.lua?placeId=${placeid}`
+                    var joinScriptUrl = `${window.location.origin}/game/2014Join.lua?placeId=${placeid}`
                 } else {
-                    var joinScriptUrl = `https://www.vortexi.cc/Game/placelauncher.ashx?placeId=${placeid}&t=${authticket2}`
+                    var joinScriptUrl = `${window.location.origin}/Game/placelauncher.ashx?placeId=${placeid}&t=${authticket2}`
                 }
                 
                 var jobid = element.getAttribute("data-jobid");
@@ -341,10 +341,10 @@
 <div class="position-absolute w-100 h-100 justify-content-center align-items-center" id="transparent-background-top" style="top: 0;left: 0;background-color: rgba(0,0,0,0.5);display: none;">
     <div class="m-auto rounded-2 p-2 position-relative" style="background-color: rgb(30,30,30); box-shadow: 0 0 10px #333333; min-width: 400px; min-height: 255px; ">
         <div class="d-flex w-100">
-            <img src="/static/img/VortexiLogo.png" width="90px" height="90px" class="ms-auto me-auto" style="margin-top: 46px;">
+            <img src="{{ SITE_LOGO_URL or '/static/img/VortexiLogo.png' }}" width="90px" height="90px" class="ms-auto me-auto" style="margin-top: 46px;">
         </div>
         <div id="launch-loading-bar" >
-            <p class="m-0 w-100 text-center text-white">Vortexi is now loading. Get ready to play!</p>
+            <p class="m-0 w-100 text-center text-white">{{ SITE_NAME }} is now loading. Get ready to play!</p>
             <div class="ps-2 pe-2">
             <div class="progress mt-2" style="min-height: 20px;">
                 <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%;"></div>
@@ -353,7 +353,7 @@
         <div id="launch-download-btn" style="display: none;">
             <p class="m-0 w-100 text-center text-white">You're moments away from getting into the game!</p>
             <div class="ps-3 pe-3 mt-2">
-                <a class="w-100 btn btn-success text-decoration-none" href="/download">Download and Install Vortexi</a>
+                <a class="w-100 btn btn-success text-decoration-none" href="/download">Download and Install {{ SITE_NAME }}</a>
             </div>
         </div>
         <div class="position-absolute" style="top: 10px; right: 10px;">

@@ -49,7 +49,7 @@
                                 <input type="text" class="form-control" id="assigned-key" value="{{InvoiceObj.assigned_key}}" readonly>
                                 <label for="assigned-key">Assigned Key</label>
                             </div>
-                            <p class="text-secondary m-0 mt-1" style="font-size: 13px;">Redeem this key at <a href="/giftcard-redeem" class="text-decoration-none">www.vortexi.cc/giftcard-redeem</a> or give it to a friend</p>
+                            <p class="text-secondary m-0 mt-1" style="font-size: 13px;">Redeem this key at <a href="/giftcard-redeem" class="text-decoration-none">{{ BASE_DOMAIN }}/giftcard-redeem</a> or give it to a friend</p>
                         </div>
                         {% endif %}
                     </div>
@@ -57,7 +57,7 @@
             </div>
         </div>
         <div class="linebreak"></div>
-        <p class="text-secondary" style="font-size: 14px;">If you have any issues with paying, viewing or receving your item please open a billing ticket in our <a href="https://discord.gg/spUbRdSa5J" class="text-decoration-none">Discord Server</a></p>
+        <p class="text-secondary" style="font-size: 14px;">If you have any issues with paying, viewing or receving your item please open a billing ticket in our <a href="{{ DISCORD_INVITE_URL }}" class="text-decoration-none">Discord Server</a></p>
     </div>
 </div>
 {% endblock %}

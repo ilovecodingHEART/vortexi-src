@@ -1,16 +1,12 @@
-:root {
-  --sidebar-width: 250px;
-  --navbar-height: 60px;
-  --primary-color: #333333;
-  --sidebar-bg: #1a1a1a;
-  --transition-speed: 0.3s;
-  --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
-  --alert-color: #f5a9b8;
-  --scrollbar-color: #333333;
-}
+/* ==========================================================================
+   header.css — navbar, sidebar, subnav, site-wide alert.
+   All colour/size values come from theme.css tokens. Edit theme.css, not this.
+   ========================================================================== */
 
+/* ---- Scrollbars ------------------------------------------------------ */
 ::-webkit-scrollbar {
-  height: 12px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -18,14 +14,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #666;
-  border-radius: 8px;
+  background-color: var(--vx-border-strong);
+  border-radius: var(--vx-radius-pill);
   background-clip: padding-box;
-  border: 3px solid transparent;
+  border: 2px solid transparent;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #888;
+  background-color: var(--vx-text-dim);
 }
 
 ::-webkit-scrollbar-button {
@@ -34,19 +30,16 @@
   display: none;
 }
 
-/* ariez what the fuck? */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #666 transparent;
+  scrollbar-color: var(--vx-border-strong) transparent;
 }
-.modal-content {
-  z-index: 1060 !important;
-  position: relative;
-}
-@keyframes slideIn {
+
+/* ---- Motion ---------------------------------------------------------- */
+@keyframes vxSlideIn {
   from {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(-14px);
   }
   to {
     opacity: 1;
@@ -54,7 +47,7 @@
   }
 }
 
-@keyframes fadeIn {
+@keyframes vxFadeIn {
   from {
     opacity: 0;
   }
@@ -63,9 +56,9 @@
   }
 }
 
-@keyframes scaleIn {
+@keyframes vxScaleIn {
   from {
-    transform: scale(0.95);
+    transform: scale(0.97);
     opacity: 0;
   }
   to {
@@ -76,113 +69,142 @@
 
 body {
   min-height: 100vh;
-  padding-top: var(--navbar-height) !important;
+  padding-top: var(--vx-nav-h) !important;
+  background-color: var(--vx-bg);
+  color: var(--vx-text);
 }
+
+.modal-content {
+  z-index: 1060 !important;
+  position: relative;
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
 
 .sidebar {
   position: fixed;
   left: 0;
   top: 0;
   bottom: 0;
-  width: var(--sidebar-width);
-  background: var(--sidebar-bg);
-  border-right: 1px solid rgba(255,255,255,0.1);
+  width: var(--vx-sidebar-w);
+  background: var(--vx-surface);
+  border-right: 1px solid var(--vx-border);
   z-index: 1030;
-  transition: transform var(--transition-speed) var(--transition-timing);
-  padding-top: var(--navbar-height);
+  transition: transform var(--vx-speed) var(--vx-ease);
+  padding-top: var(--vx-nav-h);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary-color) var(--sidebar-bg);
 }
-
-.sidebar-nav a {
-  animation: slideIn 0.5s var(--transition-timing);
-  animation-fill-mode: both;
-}
-
-.sidebar-nav a:nth-child(1) { animation-delay: 0.1s; }
-.sidebar-nav a:nth-child(2) { animation-delay: 0.15s; }
-.sidebar-nav a:nth-child(3) { animation-delay: 0.2s; }
-.sidebar-nav a:nth-child(4) { animation-delay: 0.25s; }
-.sidebar-nav a:nth-child(5) { animation-delay: 0.3s; }
-.sidebar-nav a:nth-child(6) { animation-delay: 0.35s; }
-.sidebar-nav a:nth-child(7) { animation-delay: 0.4s; }
-.sidebar-nav a:nth-child(8) { animation-delay: 0.45s; }
-.sidebar-nav a:nth-child(9) { animation-delay: 0.5s; }
-.sidebar-nav a:nth-child(10) { animation-delay: 0.55s; }
 
 .sidebar-hidden .sidebar {
   transform: translateX(-100%);
 }
 
-.main-content {
-  margin-left: var(--sidebar-width);
-  transition: margin var(--transition-speed) var(--transition-timing);
-  animation: fadeIn 0.5s var(--transition-timing);
-  padding: 1rem;
-  min-height: calc(100vh - var(--navbar-height));
-}
-
-.sidebar-hidden .main-content {
-  margin-left: 0;
-}
-
 .sidebar-nav {
-  padding: 1rem;
+  padding: 1rem 0.75rem;
 }
+
+.sidebar-nav a {
+  animation: vxSlideIn 0.35s var(--vx-ease);
+  animation-fill-mode: both;
+}
+
+.sidebar-nav a:nth-child(1) { animation-delay: 0.02s; }
+.sidebar-nav a:nth-child(2) { animation-delay: 0.04s; }
+.sidebar-nav a:nth-child(3) { animation-delay: 0.06s; }
+.sidebar-nav a:nth-child(4) { animation-delay: 0.08s; }
+.sidebar-nav a:nth-child(5) { animation-delay: 0.10s; }
+.sidebar-nav a:nth-child(6) { animation-delay: 0.12s; }
+.sidebar-nav a:nth-child(7) { animation-delay: 0.14s; }
+.sidebar-nav a:nth-child(8) { animation-delay: 0.16s; }
+.sidebar-nav a:nth-child(9) { animation-delay: 0.18s; }
+.sidebar-nav a:nth-child(10) { animation-delay: 0.20s; }
+.sidebar-nav a:nth-child(11) { animation-delay: 0.22s; }
+.sidebar-nav a:nth-child(12) { animation-delay: 0.24s; }
 
 .sidebar-nav .nav-link {
-  color: rgba(255,255,255,0.8);
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
-  transition: all var(--transition-speed) var(--transition-timing);
+  color: var(--vx-text-muted);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--vx-radius-sm);
+  margin-bottom: 0.15rem;
+  font-weight: 500;
+  transition: var(--vx-transition);
   display: flex;
   align-items: center;
   gap: 0.75rem;
   position: relative;
+  overflow: hidden;
 }
 
 .sidebar-nav .nav-link:hover {
-  background: rgba(255,255,255,0.1);
-  color: white;
-  transform: translateX(5px);
+  background: var(--vx-surface-3);
+  color: var(--vx-text);
 }
 
+/* Accent rail that wipes in on hover / active. */
 .sidebar-nav .nav-link::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
   height: 100%;
   width: 3px;
-  background: var(--primary-color);
+  border-radius: 0 2px 2px 0;
+  background: var(--vx-gradient);
   transform: scaleY(0);
-  transition: transform var(--transition-speed) var(--transition-timing);
+  transition: transform var(--vx-speed) var(--vx-ease);
 }
 
-.sidebar-nav .nav-link:hover::before {
+.sidebar-nav .nav-link:hover::before,
+.sidebar-nav .nav-link.active::before {
   transform: scaleY(1);
 }
 
+/* Current page. Set by global.js from the URL. */
+.sidebar-nav .nav-link.active {
+  background: var(--vx-accent-soft);
+  color: var(--vx-text);
+}
+
+.sidebar-nav .nav-link.active i {
+  color: var(--vx-accent);
+}
+
 .sidebar-nav .nav-link i {
-  font-size: 1.25rem;
-  transition: transform var(--transition-speed) var(--transition-timing);
+  font-size: 1.1rem;
+  width: 1.25rem;
+  text-align: center;
+  transition: var(--vx-transition);
 }
 
 .sidebar-nav .nav-link:hover i {
-  transform: scale(1.1);
+  color: var(--vx-accent);
 }
+
+/* Small uppercase group label between sidebar sections. */
+.sidebar-heading {
+  color: var(--vx-text-dim);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 0.85rem 0.35rem;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
 
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--navbar-height);
-  background: var(--sidebar-bg) !important;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  animation: fadeIn 0.5s var(--transition-timing);
+  height: var(--vx-nav-h);
+  background: var(--vx-surface) !important;
+  border-bottom: 1px solid var(--vx-border);
+  animation: vxFadeIn 0.35s var(--vx-ease);
   z-index: 1040;
   padding: 0.5rem 1rem;
 }
@@ -195,114 +217,196 @@ body {
 .navbar-brand {
   display: flex;
   align-items: center;
+  transition: var(--vx-transition);
 }
 
 .navbar-brand:hover {
-  transform: scale(1.05);
+  opacity: 0.85;
 }
 
-.profile-section {
-  padding: 1rem;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  margin-top: auto;
-  animation: scaleIn 0.5s var(--transition-timing);
-}
-
-.profile-section img {
-  transition: transform var(--transition-speed) var(--transition-timing);
-}
-
-.profile-section:hover img {
-  transform: scale(1.1);
-}
-
-.toggle-sidebar {
-  cursor: pointer;
-  padding: 0.5rem;
-  display: none;
-  transition: transform var(--transition-speed) var(--transition-timing);
-}
-
-.toggle-sidebar:hover {
-  transform: scale(1.1);
-}
-
-.badge {
-  transition: all var(--transition-speed) var(--transition-timing);
-}
-
-.nav-link:hover .badge {
-  transform: scale(1.1) translateX(2px);
-}
-
-#footer {
-  margin-left: var(--sidebar-width);
-  transition: margin var(--transition-speed) var(--transition-timing);
-  animation: fadeIn 0.5s var(--transition-timing);
-}
-
-.sidebar-hidden #footer {
-  margin-left: 0;
-}
-
+/* Wordmark. Gradient-filled text; falls back to solid on old browsers. */
 .title-logo {
   margin: 0;
-  display: inline-block;
-  height: 2.5rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vx-text);
+  background: var(--vx-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .title-logo img {
-  height: 100%;
+  height: 2.4rem;
   width: auto;
   display: block;
 }
 
 .title-logo-lander {
   margin: 0;
-  display: inline-block;
-  height: 2.9rem;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--vx-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .title-logo-lander img {
-  height: 100%;
+  height: 2.9rem;
   width: auto;
   display: block;
 }
 
+/* Currency pill in the navbar. */
+.vx-currency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--vx-surface-2);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-pill);
+  padding: 0.3rem 0.9rem;
+  color: var(--vx-text);
+}
 
+.vx-currency-pill .vx-currency-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avatar + username dropdown trigger. */
+.vx-user-chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--vx-surface-2);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-pill);
+  padding: 0.2rem 0.85rem 0.2rem 0.25rem;
+  transition: var(--vx-transition);
+}
+
+.vx-user-chip:hover {
+  border-color: var(--vx-accent);
+}
+
+.vx-user-chip .nav-link {
+  color: var(--vx-text);
+}
+
+.vx-user-chip img {
+  background: var(--vx-surface-3);
+}
+
+.profile-section {
+  padding: 1rem;
+  border-top: 1px solid var(--vx-border);
+  margin-top: auto;
+  animation: vxScaleIn 0.35s var(--vx-ease);
+}
+
+.profile-section img {
+  transition: var(--vx-transition);
+}
+
+.profile-section:hover img {
+  transform: scale(1.05);
+}
+
+.toggle-sidebar {
+  cursor: pointer;
+  padding: 0.5rem;
+  display: none;
+  color: var(--vx-text-muted);
+  transition: var(--vx-transition);
+}
+
+.toggle-sidebar:hover {
+  color: var(--vx-accent);
+}
+
+.badge {
+  transition: var(--vx-transition);
+}
+
+/* ==========================================================================
+   Main content + footer offsets
+   ========================================================================== */
+
+.main-content {
+  margin-left: var(--vx-sidebar-w);
+  transition: margin var(--vx-speed) var(--vx-ease);
+  animation: vxFadeIn 0.35s var(--vx-ease);
+  padding: 1.25rem;
+  min-height: calc(100vh - var(--vx-nav-h));
+}
+
+.sidebar-hidden .main-content {
+  margin-left: 0;
+}
+
+#footer {
+  margin-left: var(--vx-sidebar-w);
+  transition: margin var(--vx-speed) var(--vx-ease);
+  animation: vxFadeIn 0.35s var(--vx-ease);
+}
+
+.sidebar-hidden #footer {
+  margin-left: 0;
+}
+
+/* ==========================================================================
+   Site-wide message banner
+   ========================================================================== */
 
 #websitewidemessage {
   position: fixed;
-  top: var(--navbar-height);
-  left: var(--sidebar-width);
+  top: var(--vx-nav-h);
+  left: var(--vx-sidebar-w);
   right: 0;
   z-index: 1030;
   margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--vx-border);
   border-radius: 0;
   text-align: center;
-  background-color: var(--alert-color);
-  animation: slideIn 0.5s var(--transition-timing);
-  padding: 0.25rem;
+  background: var(--vx-accent-soft);
+  color: var(--vx-accent-hover);
+  animation: vxSlideIn 0.35s var(--vx-ease);
+  padding: 0.35rem;
   font-size: 0.875rem;
-  min-height: 30px;
+  min-height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .sidebar-hidden #websitewidemessage {
   left: 0;
-  transition: left var(--transition-speed) var(--transition-timing);
+  transition: left var(--vx-speed) var(--vx-ease);
 }
 
 #websitewidemessage p {
   margin: 0;
+  font-weight: 500;
 }
 
-body.has-alert .main-content {
-  padding-top: 0px;
+#websitewidemessage a {
+  color: var(--vx-link) !important;
+  text-decoration: underline !important;
+  font-weight: 500 !important;
 }
+
+/* Push content down so the banner doesn't cover it. */
+body.has-alert .main-content {
+  padding-top: 32px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
 
 @media (max-width: 992px) {
   .sidebar {
@@ -311,9 +415,11 @@ body.has-alert .main-content {
 
   .sidebar.show {
     transform: translateX(0);
+    box-shadow: var(--vx-shadow-lg);
   }
 
-  .main-content {
+  .main-content,
+  #footer {
     margin-left: 0;
   }
 
@@ -324,31 +430,29 @@ body.has-alert .main-content {
   #websitewidemessage {
     left: 0;
   }
-  
-  body.has-alert .main-content {
-    padding-top: 0px;
-  }
 }
 
+.toggle-sidebar {
+  z-index: 2000;
+}
+
+/* Secondary horizontal nav — hidden by default, kept for narrow layouts. */
 .subnav-bar {
   display: none;
+  background: var(--vx-surface);
+  border-bottom: 1px solid var(--vx-border);
 }
 
-.sidebar::-webkit-scrollbar {
-  width: 6px;
+.subnav-bar a {
+  color: var(--vx-text-muted);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  display: inline-block;
+  transition: var(--vx-transition);
 }
 
-.sidebar::-webkit-scrollbar-track {
-  background: var(--scrollbar-color);
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-  background-color: #4a4a4a;
-  border-radius: 3px;
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover {
-  background-color: #555555;
+.subnav-bar a:hover {
+  color: var(--vx-accent);
 }
 
 .nav-item.settings-dropdown {

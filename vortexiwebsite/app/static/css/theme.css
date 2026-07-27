@@ -1,0 +1,622 @@
+/* ==========================================================================
+   theme.css — single source of truth for the Vortexi look & feel.
+
+   HOW TO RESKIN THE WHOLE SITE
+   ----------------------------
+   Everything visual is driven by the custom properties in :root below.
+   Change a handful of values here and every page follows: navbar, sidebar,
+   cards, buttons, tables, alerts, forms, badges, modals.
+
+   You can also override any of these *without touching this file* by setting
+   THEME_OVERRIDES in config.py, e.g.
+
+       THEME_OVERRIDES = { "--vx-accent": "#ff6b35", "--vx-bg": "#101010" }
+
+   Those get emitted as a :root block after this stylesheet loads, so they win.
+
+   Naming: --vx-* are our tokens. --bs-* are Bootstrap 5.3's own variables,
+   which we remap onto our tokens at the bottom so stock Bootstrap markup
+   inherits the theme for free.
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces (darkest -> lightest) ------------------------------- */
+  --vx-bg: #0d0f13;
+  --vx-surface: #14171d;
+  --vx-surface-2: #1a1e26;
+  --vx-surface-3: #222731;
+  --vx-surface-hover: #262c37;
+
+  /* ---- Lines --------------------------------------------------------- */
+  --vx-border: #262c36;
+  --vx-border-strong: #39414f;
+
+  /* ---- Type ---------------------------------------------------------- */
+  --vx-text: #eef1f6;
+  --vx-text-muted: #a5aec0;
+  --vx-text-dim: #6e7891;
+  --vx-text-on-accent: #04161b;
+
+  /* ---- Brand accent -------------------------------------------------- */
+  --vx-accent: #23d3ee;
+  --vx-accent-hover: #5ce0f5;
+  --vx-accent-press: #12b6d0;
+  --vx-accent-soft: rgba(35, 211, 238, 0.14);
+  --vx-accent-2: #8b7cff;
+  --vx-accent-2-soft: rgba(139, 124, 255, 0.16);
+  --vx-gradient: linear-gradient(135deg, var(--vx-accent) 0%, var(--vx-accent-2) 100%);
+
+  --vx-link: #6fd9ff;
+  --vx-link-hover: #9ee7ff;
+
+  /* ---- Status -------------------------------------------------------- */
+  --vx-success: #2fd07a;
+  --vx-success-soft: rgba(47, 208, 122, 0.14);
+  --vx-danger: #ff5f6b;
+  --vx-danger-soft: rgba(255, 95, 107, 0.14);
+  --vx-warning: #ffb020;
+  --vx-warning-soft: rgba(255, 176, 32, 0.14);
+  --vx-info: #45b7ff;
+  --vx-info-soft: rgba(69, 183, 255, 0.14);
+
+  /* presence dots + vote bars */
+  --vx-online: #23d3ee;
+  --vx-ingame: #2fd07a;
+  --vx-vote-up: #2fd07a;
+  --vx-vote-down: #ff5f6b;
+  --vx-favorite: #ffb020;
+
+  /* ---- Shape --------------------------------------------------------- */
+  --vx-radius-sm: 6px;
+  --vx-radius: 10px;
+  --vx-radius-lg: 16px;
+  --vx-radius-pill: 999px;
+
+  /* ---- Depth --------------------------------------------------------- */
+  --vx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --vx-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --vx-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --vx-glow: 0 0 0 3px var(--vx-accent-soft);
+
+  /* ---- Metrics ------------------------------------------------------- */
+  --vx-nav-h: 60px;
+  --vx-sidebar-w: 250px;
+  --vx-page-max: 1500px;
+
+  /* ---- Motion -------------------------------------------------------- */
+  --vx-speed: 0.18s;
+  --vx-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --vx-transition: all var(--vx-speed) var(--vx-ease);
+
+  /* ---- Type family --------------------------------------------------- */
+  --vx-font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Respect users who don't want motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vx-speed: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Bootstrap 5.3 bridge — remap --bs-* onto our tokens.
+   ========================================================================== */
+
+[data-bs-theme="dark"],
+:root {
+  --bs-body-bg: var(--vx-bg);
+  --bs-body-color: var(--vx-text);
+  --bs-emphasis-color: var(--vx-text);
+  --bs-secondary-color: var(--vx-text-muted);
+  --bs-tertiary-color: var(--vx-text-dim);
+  --bs-heading-color: var(--vx-text);
+  --bs-border-color: var(--vx-border);
+  --bs-border-color-translucent: var(--vx-border);
+  --bs-border-radius: var(--vx-radius);
+  --bs-border-radius-sm: var(--vx-radius-sm);
+  --bs-border-radius-lg: var(--vx-radius-lg);
+  --bs-body-font-family: var(--vx-font);
+
+  --bs-primary: var(--vx-accent);
+  --bs-link-color: var(--vx-link);
+  --bs-link-hover-color: var(--vx-link-hover);
+  --bs-link-color-rgb: 111, 217, 255;
+  --bs-link-hover-color-rgb: 158, 231, 255;
+
+  --bs-secondary-bg: var(--vx-surface-2);
+  --bs-tertiary-bg: var(--vx-surface-3);
+}
+
+/* Buttons ------------------------------------------------------------- */
+.btn {
+  --bs-btn-border-radius: var(--vx-radius-sm);
+  --bs-btn-font-weight: 600;
+  transition: var(--vx-transition);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--vx-accent);
+  --bs-btn-border-color: var(--vx-accent);
+  --bs-btn-color: var(--vx-text-on-accent);
+  --bs-btn-hover-bg: var(--vx-accent-hover);
+  --bs-btn-hover-border-color: var(--vx-accent-hover);
+  --bs-btn-hover-color: var(--vx-text-on-accent);
+  --bs-btn-active-bg: var(--vx-accent-press);
+  --bs-btn-active-border-color: var(--vx-accent-press);
+  --bs-btn-active-color: var(--vx-text-on-accent);
+  --bs-btn-disabled-bg: var(--vx-accent);
+  --bs-btn-disabled-border-color: var(--vx-accent);
+  --bs-btn-disabled-color: var(--vx-text-on-accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--vx-accent);
+  --bs-btn-border-color: var(--vx-accent);
+  --bs-btn-hover-bg: var(--vx-accent);
+  --bs-btn-hover-border-color: var(--vx-accent);
+  --bs-btn-hover-color: var(--vx-text-on-accent);
+  --bs-btn-active-bg: var(--vx-accent-press);
+  --bs-btn-active-border-color: var(--vx-accent-press);
+  --bs-btn-active-color: var(--vx-text-on-accent);
+  --bs-btn-disabled-color: var(--vx-accent);
+  --bs-btn-disabled-border-color: var(--vx-accent);
+}
+
+.btn-success {
+  --bs-btn-bg: var(--vx-success);
+  --bs-btn-border-color: var(--vx-success);
+  --bs-btn-color: var(--vx-text-on-accent);
+  --bs-btn-hover-bg: var(--vx-success);
+  --bs-btn-hover-border-color: var(--vx-success);
+  --bs-btn-hover-color: var(--vx-text-on-accent);
+  --bs-btn-disabled-bg: var(--vx-success);
+  --bs-btn-disabled-border-color: var(--vx-success);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--vx-danger);
+  --bs-btn-border-color: var(--vx-danger);
+  --bs-btn-color: var(--vx-text-on-accent);
+  --bs-btn-hover-bg: var(--vx-danger);
+  --bs-btn-hover-border-color: var(--vx-danger);
+  --bs-btn-hover-color: var(--vx-text-on-accent);
+  --bs-btn-disabled-bg: var(--vx-danger);
+  --bs-btn-disabled-border-color: var(--vx-danger);
+}
+
+.btn-warning {
+  --bs-btn-bg: var(--vx-warning);
+  --bs-btn-border-color: var(--vx-warning);
+  --bs-btn-color: var(--vx-text-on-accent);
+  --bs-btn-hover-bg: var(--vx-warning);
+  --bs-btn-hover-border-color: var(--vx-warning);
+  --bs-btn-hover-color: var(--vx-text-on-accent);
+  --bs-btn-disabled-bg: var(--vx-warning);
+  --bs-btn-disabled-border-color: var(--vx-warning);
+}
+
+.btn-secondary {
+  --bs-btn-bg: var(--vx-surface-3);
+  --bs-btn-border-color: var(--vx-border-strong);
+  --bs-btn-color: var(--vx-text);
+  --bs-btn-hover-bg: var(--vx-surface-hover);
+  --bs-btn-hover-border-color: var(--vx-border-strong);
+  --bs-btn-hover-color: var(--vx-text);
+}
+
+/* The signature gradient CTA (auth pages, primary actions). */
+.btn-vx-gradient {
+  background: var(--vx-gradient);
+  border: none;
+  color: var(--vx-text-on-accent);
+  font-weight: 700;
+  border-radius: var(--vx-radius-sm);
+  transition: var(--vx-transition);
+}
+
+.btn-vx-gradient:hover:not(:disabled) {
+  color: var(--vx-text-on-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--vx-accent-soft);
+}
+
+.btn-vx-gradient:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Forms ---------------------------------------------------------------- */
+.form-control,
+.form-select {
+  background-color: var(--vx-surface-2);
+  border-color: var(--vx-border);
+  color: var(--vx-text);
+  border-radius: var(--vx-radius-sm);
+  transition: var(--vx-transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--vx-surface-2);
+  border-color: var(--vx-accent);
+  color: var(--vx-text);
+  box-shadow: var(--vx-glow);
+}
+
+.form-control::placeholder {
+  color: var(--vx-text-dim);
+}
+
+.form-floating > label {
+  color: var(--vx-text-dim);
+}
+
+.form-check-input:checked {
+  background-color: var(--vx-accent);
+  border-color: var(--vx-accent);
+}
+
+.form-check-input:focus {
+  border-color: var(--vx-accent);
+  box-shadow: var(--vx-glow);
+}
+
+.input-group-text {
+  background-color: var(--vx-surface-3);
+  border-color: var(--vx-border);
+  color: var(--vx-text-muted);
+}
+
+/* Cards, modals, dropdowns, tables ------------------------------------- */
+.card,
+.modal-content,
+.dropdown-menu,
+.list-group-item {
+  background-color: var(--vx-surface);
+  border-color: var(--vx-border);
+  color: var(--vx-text);
+}
+
+.card,
+.modal-content {
+  border-radius: var(--vx-radius);
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--vx-surface);
+  --bs-dropdown-border-color: var(--vx-border);
+  --bs-dropdown-link-color: var(--vx-text-muted);
+  --bs-dropdown-link-hover-bg: var(--vx-surface-3);
+  --bs-dropdown-link-hover-color: var(--vx-text);
+  --bs-dropdown-link-active-bg: var(--vx-accent-soft);
+  --bs-dropdown-link-active-color: var(--vx-text);
+  --bs-dropdown-border-radius: var(--vx-radius);
+  box-shadow: var(--vx-shadow);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--vx-text);
+  --bs-table-border-color: var(--vx-border);
+  --bs-table-striped-bg: var(--vx-surface-2);
+  --bs-table-striped-color: var(--vx-text);
+  --bs-table-hover-bg: var(--vx-surface-3);
+  --bs-table-hover-color: var(--vx-text);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--vx-border);
+  --bs-nav-tabs-link-active-bg: var(--vx-surface);
+  --bs-nav-tabs-link-active-border-color: var(--vx-border) var(--vx-border) var(--vx-surface);
+  --bs-nav-tabs-link-active-color: var(--vx-text);
+  --bs-nav-link-color: var(--vx-text-muted);
+  --bs-nav-link-hover-color: var(--vx-accent);
+}
+
+.pagination {
+  --bs-pagination-bg: var(--vx-surface-2);
+  --bs-pagination-color: var(--vx-text-muted);
+  --bs-pagination-border-color: var(--vx-border);
+  --bs-pagination-hover-bg: var(--vx-surface-3);
+  --bs-pagination-hover-color: var(--vx-text);
+  --bs-pagination-active-bg: var(--vx-accent);
+  --bs-pagination-active-border-color: var(--vx-accent);
+  --bs-pagination-active-color: var(--vx-text-on-accent);
+}
+
+.progress {
+  background-color: var(--vx-surface-3);
+}
+
+.progress-bar {
+  background-color: var(--vx-accent);
+}
+
+/* Alerts — flat tinted panels rather than Bootstrap's pastel blocks. ---- */
+.alert {
+  border-radius: var(--vx-radius-sm);
+  border-width: 1px;
+  border-style: solid;
+}
+
+.alert-primary {
+  background: var(--vx-accent-soft);
+  border-color: var(--vx-accent);
+  color: var(--vx-accent-hover);
+}
+
+.alert-success {
+  background: var(--vx-success-soft);
+  border-color: var(--vx-success);
+  color: var(--vx-success);
+}
+
+.alert-danger {
+  background: var(--vx-danger-soft);
+  border-color: var(--vx-danger);
+  color: var(--vx-danger);
+}
+
+.alert-warning {
+  background: var(--vx-warning-soft);
+  border-color: var(--vx-warning);
+  color: var(--vx-warning);
+}
+
+.alert-info {
+  background: var(--vx-info-soft);
+  border-color: var(--vx-info);
+  color: var(--vx-info);
+}
+
+/* Badges --------------------------------------------------------------- */
+.badge {
+  border-radius: var(--vx-radius-pill);
+  font-weight: 600;
+}
+
+.text-bg-danger {
+  background-color: var(--vx-danger) !important;
+  color: var(--vx-text-on-accent) !important;
+}
+
+.text-bg-primary {
+  background-color: var(--vx-accent) !important;
+  color: var(--vx-text-on-accent) !important;
+}
+
+.text-bg-success {
+  background-color: var(--vx-success) !important;
+  color: var(--vx-text-on-accent) !important;
+}
+
+.text-bg-warning {
+  background-color: var(--vx-warning) !important;
+  color: var(--vx-text-on-accent) !important;
+}
+
+/* Utility colour overrides used all over the templates ----------------- */
+.text-secondary {
+  color: var(--vx-text-muted) !important;
+}
+
+.text-primary {
+  color: var(--vx-accent) !important;
+}
+
+.text-danger {
+  color: var(--vx-danger) !important;
+}
+
+.text-success {
+  color: var(--vx-success) !important;
+}
+
+.text-warning {
+  color: var(--vx-warning) !important;
+}
+
+.bg-dark {
+  background-color: var(--vx-surface-2) !important;
+}
+
+.border {
+  border-color: var(--vx-border) !important;
+}
+
+/* ==========================================================================
+   Shared components
+   ========================================================================== */
+
+.vx-panel {
+  background-color: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  box-shadow: var(--vx-shadow-sm);
+}
+
+.vx-page {
+  width: 100%;
+  max-width: var(--vx-page-max);
+  margin-inline: auto;
+}
+
+/* Legacy alias used by a lot of the older templates. */
+.dark-container,
+.card-container {
+  background-color: var(--vx-surface) !important;
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius);
+  box-shadow: var(--vx-shadow-sm);
+}
+
+.messagealerts {
+  background: var(--vx-danger-soft);
+  border-color: var(--vx-danger) !important;
+  color: var(--vx-danger);
+  word-wrap: break-word;
+  border-radius: var(--vx-radius-sm);
+}
+
+.linebreak {
+  width: 100%;
+  border-bottom: 1px solid var(--vx-border);
+  margin: 10px 0;
+  height: 1px;
+}
+
+/* Presence dot shared by home / profile / friends ---------------------- */
+.status-icon {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--vx-online);
+  border: 3px solid var(--vx-surface);
+  box-shadow: 0 0 0 1px var(--vx-border);
+}
+
+.status-icon-green {
+  background-color: var(--vx-ingame) !important;
+}
+
+/* Game / catalog tile -------------------------------------------------- */
+.place-card {
+  background-color: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  min-height: 220px;
+  width: 150px;
+  border-radius: var(--vx-radius);
+  overflow: hidden;
+  transition: transform var(--vx-speed) var(--vx-ease),
+    border-color var(--vx-speed) var(--vx-ease),
+    box-shadow var(--vx-speed) var(--vx-ease);
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vx-accent);
+  box-shadow: var(--vx-shadow);
+}
+
+.place-card h5 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--vx-text);
+}
+
+.place-card .votePercentageBackground {
+  background-color: var(--vx-surface-3);
+  z-index: 1;
+  height: 8px;
+  border-radius: var(--vx-radius-pill);
+  overflow: hidden;
+  position: relative;
+  border: none;
+  margin-top: 4px;
+}
+
+.place-card .votePercentageFill {
+  background: var(--vx-gradient);
+  height: 8px;
+}
+
+.place-card .segment {
+  background-color: var(--vx-surface);
+  height: 8px;
+  width: 2px;
+  position: absolute;
+  top: 0;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+#footer {
+  border-top: 1px solid var(--vx-border);
+  background-color: var(--vx-surface);
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+#footer .vx-footer-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  background: var(--vx-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#footer a {
+  display: inline-block;
+  text-decoration: none !important;
+  color: var(--vx-text-muted) !important;
+  font-weight: 400 !important;
+  transition: var(--vx-transition);
+}
+
+#footer a:hover {
+  color: var(--vx-accent) !important;
+}
+
+#footer .vx-footer-heading {
+  color: var(--vx-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+#footer .vx-footer-legal {
+  color: var(--vx-text-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--vx-border);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+
+#footerlist a {
+  display: flex;
+  width: 100%;
+}
+
+#footer .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+#footer .col {
+  min-width: 140px;
+}
+
+@media (max-width: 768px) {
+  #footer {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  #footer .row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #footer .col {
+    width: 100%;
+  }
+}

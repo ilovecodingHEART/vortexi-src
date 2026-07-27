@@ -1,0 +1,29 @@
+{#
+  Shared shell for the 4xx/5xx pages.
+
+  Child templates set:
+    {% block errorcode %}   large accent numeral
+    {% block errortitle %}  short heading
+    {% block errorbody %}   explanatory copy / extra markup
+#}
+{% extends '__layout__.html' %}
+{% block head %}
+<link href="/static/css/error.css?v={{ BuildVersionDontGetThisMixedUpCuh }}" rel="stylesheet" />
+{% endblock %}
+{% block content %}
+<div class="vx-error-wrap">
+  <div class="vx-error-card">
+    <div class="vx-error-code">{% block errorcode %}{% endblock %}</div>
+    <h1 class="vx-error-title">{% block errortitle %}{% endblock %}</h1>
+    <div class="vx-error-body">{% block errorbody %}{% endblock %}</div>
+    <div class="vx-error-actions">
+      <a href="/home" class="btn btn-primary"><i class="bi bi-house me-1"></i>Back to home</a>
+      {% if DISCORD_INVITE_URL %}
+      <a href="{{ DISCORD_INVITE_URL }}" class="btn btn-secondary" target="_blank" rel="noopener">
+        <i class="bi bi-discord me-1"></i>Get help
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

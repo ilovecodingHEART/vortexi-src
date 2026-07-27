@@ -1,18 +1,25 @@
+/* settings.css */
+
 #main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  margin-top: 1.5rem;
 }
 
 .settings-container {
-    min-width: 800px;
-    padding: 10px;
-    border-radius: 5px;
+  width: 100%;
+  max-width: 860px;
+  padding: 1.25rem;
+  background: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: var(--vx-radius-lg);
 }
 
-.messagealerts {
-    background: rgba(255, 0, 0, 0.2);
-    color: rgb(226, 226, 226);
-    word-wrap: break-word;
+@media (max-width: 992px) {
+  .settings-container {
+    border: none;
+    background: transparent;
+    padding: 0.5rem;
+  }
 }
