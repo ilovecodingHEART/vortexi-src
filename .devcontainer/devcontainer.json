@@ -1,0 +1,32 @@
+{
+  "name": "Vortexi theme preview",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+
+  // Only Flask is needed to preview the frontend. The full backend
+  // (Postgres, Redis, S3, RCCService) is NOT required and is not installed.
+  "postCreateCommand": "pip install --user flask",
+
+  // Auto-start the preview server once the Codespace is ready.
+  "postAttachCommand": "python vortexiwebsite/tools/preview.py",
+
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": {
+      "label": "Theme preview",
+      "onAutoForward": "openPreview"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ],
+      "settings": {
+        "files.associations": {
+          "*.html": "jinja-html"
+        }
+      }
+    }
+  }
+}
